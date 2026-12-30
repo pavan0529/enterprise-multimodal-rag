@@ -1,0 +1,6 @@
+uv lock --check: passed (156 resolved packages, Python 3.11-3.12).
+requirements.txt exported from uv.lock with uv export --locked --no-hashes --no-emit-project.
+Chat-only Docker top-level dependencies pinned in requirements-chat.txt, constrained by requirements.txt.
+CPU PyTorch 2.16.0+cpu resolved and installed from the explicit PyTorch CPU index in Linux Python 3.12.
+Docker Compose configuration parsed and checked; no Docker daemon available for build/run.
+HuggingFace dependency resolver reports a non-blocking huggingface-hub inference-extra warning.

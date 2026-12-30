@@ -1,0 +1,32 @@
+services:
+  chat:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      MONGODB_URI: ${MONGODB_URI:?Set MONGODB_URI in .env}
+      MONGODB_DATABASE: ${MONGODB_DATABASE:-enterprise_rag}
+      MONGODB_VECTOR_COLLECTION: ${MONGODB_VECTOR_COLLECTION:-knowledge_vectors}
+      MONGODB_MANIFEST_COLLECTION: ${MONGODB_MANIFEST_COLLECTION:-ingestion_manifest}
+      MONGODB_VECTOR_INDEX: ${MONGODB_VECTOR_INDEX:-knowledge_vector_index}
+      MONGODB_CONVERSATION_COLLECTION: ${MONGODB_CONVERSATION_COLLECTION:-conversations}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?Set ANTHROPIC_API_KEY in .env}
+      CLAUDE_MODEL: ${CLAUDE_MODEL:-claude-haiku-5-5}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-BAAI/bge-small-en-v1.5}
+      SCREENSHOT_BASE_URL: ${SCREENSHOT_BASE_URL:-http://localhost:8000/screenshots}
+      CHAT_TOP_K: ${CHAT_TOP_K:-4}
+      CHAT_HISTORY_TURNS: ${CHAT_HISTORY_TURNS:-10}
+      CHAT_MEMORY_TOKENS: ${CHAT_MEMORY_TOKENS:-2000}
+      DATA_DIR: /app/data
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - type: bind
+        source: ${DATA_DIR:-./data}/screenshots
+        target: /app/data/screenshots
+        read_only: true
+      - chat-model-cache:/home/appuser/.cache
+    restart: "no"
+
+volumes:
+  chat-model-cache:
